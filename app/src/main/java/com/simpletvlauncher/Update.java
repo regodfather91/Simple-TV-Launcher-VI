@@ -29,12 +29,12 @@ import java.net.URL;
 final class Update {
     private Update() {}
 
-    private static final String LATEST = "https://api.github.com/repos/dns-25/Simple-TV-Launcher/releases/latest";
+    private static final String LATEST = "https://api.github.com/repos/regodfather91/Simple-TV-Launcher-VI/releases/latest";
     private static final String STATUS = "com.simpletvlauncher.UPDATE_STATUS";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static boolean busy, listening;
     private static final String NO_GITHUB = "GitHub недоступен, попробуйте VPN";
-    private static final String[] HEADS = {"what's new", "что нового", "що нового"};
+    private static final String[] HEADS = {"what's new", "что нового", "що нового", "có gì mới"};
 
     static void check(Activity a) {
         if (busy) return;
@@ -78,7 +78,7 @@ final class Update {
 
     /** Раздел «Что нового» на языке code; если его нет — английский; нет и такого — пусто. */
     static String notes(String body, String code) {
-        String own = section(body, HEADS["ru".equals(code) ? 1 : "uk".equals(code) ? 2 : 0]);
+        String own = section(body, HEADS["ru".equals(code) ? 1 : "uk".equals(code) ? 2 : "vi".equals(code) ? 3 : 0]);
         return own.isEmpty() ? section(body, HEADS[0]) : own;
     }
 

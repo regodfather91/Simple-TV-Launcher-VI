@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_key_label">Simple TV Launcher</string>
+    <string name="home_key_desc">Mở Simple TV Launcher bằng nút Màn hình chính và khởi chạy trình khởi chạy khi bật thiết bị.</string>
+</resources>
