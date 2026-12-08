@@ -108,7 +108,6 @@ public class SettingsActivity extends ScreenActivity {
                     final int p = i;
                     menuRows.add(row(pageName(i), () -> "", () -> openPage(p)));
                 }
-                row(L.t("Поддержать автора"), () -> "", this::showDonate);
         }
         refresh();
     }
@@ -466,12 +465,6 @@ public class SettingsActivity extends ScreenActivity {
         divider();
         row(L.t("О приложении"), () -> L.t("версия ") + versionName(), this::showAbout);
         row(L.t("Проверить наличие обновлений"), () -> "", () -> Update.check(this));
-    }
-
-    private void showDonate() {
-        GlassDialog.picture(this, L.t("Поддержать автора приложения"), L.t("Simple TV Launcher — полностью бесплатное приложение. Весь его функционал доступен сразу и без каких-либо платежей. Поддержка автора не даст вам никаких дополнительных плюшек, а лишь позволит выразить свою благодарность.")
-                + "\n\n" + L.t("Если вас это устраивает, можете отсканировать QR-код с телефона и пожертвовать на дальнейшее развитие приложения любую сумму от 50 руб. Поддерживается оплата по СБП и через реквизиты банковской карты. Заранее спасибо!"),
-                new DonateQr(), L.t("Закрыть")).show();
     }
 
     private GlassView autoRow, inputRow, bootRow;
@@ -1056,17 +1049,24 @@ public class SettingsActivity extends ScreenActivity {
     }
 
     // ------------------------------------------------------------ о приложении
-    static final String GITHUB = "https://github.com/dns-25/Simple-TV-Launcher";
+    static final String GITHUB = "https://github.com/regodfather91/Simple-TV-Launcher-VI";
+    static final String UPSTREAM = "https://github.com/dns-25/Simple-TV-Launcher";
     static final String FORUM = "https://4pda.to/forum/index.php?showtopic=1129772";
 
     private void showAbout() {
         StringBuilder sb = new StringBuilder();
         sb.append(L.t("Версия: ")).append(versionName());
-        sb.append("\n").append(L.t("Автор: ")).append("dns-25");
-        if (!GITHUB.isEmpty()) sb.append("\nGitHub: ").append(GITHUB);
-        sb.append("\n4PDA: ").append(FORUM);
-        // ссылки только текстом: с телевизора их всё равно никто не откроет
-        GlassDialog.info(this, "Simple TV Launcher", sb.toString(), new String[]{L.t("Закрыть")}, i -> {}).show();
+        sb.append("\nBản fork Việt hóa: regodfather91");
+        sb.append("\nGitHub fork: ").append(GITHUB);
+        sb.append("\n\nDựa trên Simple TV Launcher của dns-25");
+        sb.append("\nRepo gốc — tác giả gốc dns-25: ").append(UPSTREAM);
+        sb.append("\n4PDA (dự án gốc): ").append(FORUM);
+        sb.append("\n\nGiấy phép: MIT");
+        sb.append("\nCopyright (c) 2026 J0NGLES (LICENSE)");
+        sb.append("\nLICENSE: ").append(GITHUB).append("/blob/main/LICENSE");
+        sb.append("\nThành phần bên thứ ba: MIT — Copyright (c) 2026 Gathin (assets/licenses.txt)");
+        // Repository URLs are shown as text for TV users, as in the original About dialog.
+        GlassDialog.info(this, "Simple TV Launcher VI", sb.toString(), new String[]{L.t("Закрыть")}, i -> {}).show();
     }
 
     private String[] unitNames() {
